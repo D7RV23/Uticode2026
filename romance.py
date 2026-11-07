@@ -5,7 +5,6 @@ import names
 import time
 
 
-
 def createLover():
     # gender of one of the lover 
     # 0.0-0.50 = Woman
@@ -20,9 +19,37 @@ def createLover():
         name = names.get_first_name(gender='male')
     else:
         name = names.get_first_name(gender ='female')
-    
-    
+        
     return name, gender, interest 
+def clamp(x):
+    # prevents overflow of interest
+    return max(0, min(100, x))
+
+def randomEvent(lover1, lover2):
+    events = [
+        ("Paid for their lunch", 5, 2),
+        ("Helped each other at work", 5, 0),
+        ("Made an unsavory joke", random.randint(-15, -5), 1),
+        ("Told a funny joke", random.randint(5, 15), 1),
+        ("Saw each other in public", 3, 0),
+        ("Went to a show", 15, 0),
+        ("Went for a hike", 5, 0),
+        ("Shared an awkward silence", -5, 0),
+    ]
+
+    # only 20% of days have an event
+    if random.random() > 0.20:
+        return
+
+    text, boost, target = random.choice(events)
+
+    if target in (0, 1):
+        lover1.interest = clamp(lover1.interest + boost)
+    if target in (0, 2):
+        lover2.interest = clamp(lover2.interest + boost)
+    print
+    print(f"{lover1.name} and {lover2.name}: {text} ({boost:+})")
+
 class Lover():
     def __init__(self, name, gender, interest):
         # name
@@ -49,10 +76,12 @@ def main():
     print("Will" , lover1.name, "and",lover2.name , "Fall in love under a year?")
 
     while inRomance == True:
+        # Daily interest Decay
+        lover1.interest = max(0, lover1.interest - random.randint(0, 2))
+        lover2.interest = max(0, lover2.interest - random.randint(0, 2))
         
-        
-        
-        
+        # Random event funct ( will increase or decrease interest)
+        randomEvent(lover1,lover2)        
         
         # Sucess one lover proposes or both their interest are 95)
         # code would go here for it
@@ -66,7 +95,7 @@ def main():
             inRomance=False
         # Failstate 2 days of the year run out
         if daysRemaining == 0:
-            print("A year has paseed with" lover1.name, "and", lover2.name, "not in love...")
+            print("A year has paseed with", lover1.name, "and", lover2.name, "not in love...")
         
         # Ticks down on the days
         daysRemaining -=1
