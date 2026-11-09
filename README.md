@@ -1,7 +1,7 @@
 # Uticode2026
-***Authors: Diego M. "Dingo" Gamarra, Jonathan T. Rush***
-***Team: Alpha***
-***November 7th 2026***
+***Authors: Diego M. "Dingo" Gamarra, Jonathan T. Rush***  
+***Team: Alpha***  
+***November 7th 2026***  
 
 ## Scripts
 

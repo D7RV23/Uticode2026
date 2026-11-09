@@ -32,14 +32,21 @@ def randomEvent(lover1, lover2):
 
     # the random events 
     events = [
-        ("Paid for their lunch", 5, 2),
-        ("Helped each other at work", 5, 0),
-        ("Made an unsavory joke", random.randint(-15, -5), 1),
-        ("Told a funny joke", random.randint(5, 15), 1),
-        ("Saw each other in public", 3, 0),
-        ("Went to a show", 15, 0),
-        ("Went for a hike", 5, 0),
-        ("Shared an awkward silence", -5, 0),
+        ("Paid for each others lunch", 5, 2),
+        ("Helped each other at work", 5, 2),
+        (f"Was told an unsavory joke by {lover2.name}" , random.randint(-15,-5), 0),
+        (f"Was told an unsavory joke by {lover1.name}", random.randint(-15, -5), 1),
+        (f"Told a funny joke to {lover2.name}", random.randint(5, 15), 0),
+        (f"Told a funny joke to {lover1.name}", random.randint(5, 15), 1),
+        ("Saw each other in public", 3, 2),
+        ("Went to a show", 15, 2),
+        ("Went for a hike", 5, 2),
+        ("Shared an awkward silence", -5, 2),
+        ("Got lunch together", 5, 2),
+        ("Went to see a movie", random.randint(5,10), 2),
+        (f"Liked {lover2.name} clothes", 5,0),
+        (f"Liked {lover1.name} clothes", 5,1),
+        ("Complemented each other", 5,2),
     ]
 
     # only 20% of days have an event
@@ -51,15 +58,18 @@ def randomEvent(lover1, lover2):
     # Targets 
     # 0 for lover 1
     # 1 for lover 2
-    # 3 for both
-    if target in (0, 1):
+    # 2 for both
+    # Will print out also the text for the output
+    if target in (0,0):
         lover1.interest = clamp(lover1.interest + boost)
-    if target in (0, 2):
+        print(f"{lover1.name} {text} ({boost:+})")
+    if target in (1,1):
         lover2.interest = clamp(lover2.interest + boost)
-    if target in (0,3):
+        print(f"{lover2.name} {text} ({boost:+})")
+    if target in (2,2):
         lover1.interest = clamp(lover1.interest + boost)
         lover2.interest = clamp(lover2.interest + boost)
-    print(f"{lover1.name} and {lover2.name}: {text} ({boost:+})")
+        print(f"{lover1.name} and {lover2.name} {text} ({boost:+})")
 
 class Lover():
     # class for the lovers
@@ -93,6 +103,7 @@ def main():
     print("Will" , lover1.name, "and",lover2.name , "Fall in love under a year?")
 
     while inRomance == True:
+        # print(f"Days remaining:{daysRemaining}")
         # Daily interest Decay
         lover1.interest = max(0, lover1.interest - random.randint(0, 2))
         lover2.interest = max(0, lover2.interest - random.randint(0, 2))
@@ -113,6 +124,7 @@ def main():
         # Failstate 2 days of the year run out
         if daysRemaining == 0:
             print("A year has paseed with", lover1.name, "and", lover2.name, "not in love...")
+            inRomance=False
         
         # Ticks down on the days
         daysRemaining -=1
