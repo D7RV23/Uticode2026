@@ -1,8 +1,8 @@
-import math 
+#import math 
 import random
-import numpy as np
+#import numpy as np
 import names
-import time
+#import time
 
 
 def createLover():
@@ -75,6 +75,8 @@ class Lover():
         self.interest = interest
     
 def main():
+    # Main funct
+    
     # either of the lovers have a year to propose to each one
     daysRemaining = 365
     # inRomance bool. set to true while the loop is ongoing
@@ -118,5 +120,6 @@ def main():
         
     print("==============================")
     print("END OF PROGRAM")
+
 if __name__ == "__main__":
     main()
