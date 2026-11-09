@@ -15,6 +15,8 @@ def createLover():
     # Can degrade
     interest = round(random.uniform (0,100))
     
+    # Generates a random name with the names library
+    # Depends on the gender determined earlier
     if gender > .50:
         name = names.get_first_name(gender='male')
     else:
@@ -26,6 +28,9 @@ def clamp(x):
     return max(0, min(100, x))
 
 def randomEvent(lover1, lover2):
+    #takes both the lover objects and sees if there will be a random event occuring in a given day
+
+    # the random events 
     events = [
         ("Paid for their lunch", 5, 2),
         ("Helped each other at work", 5, 0),
@@ -40,17 +45,27 @@ def randomEvent(lover1, lover2):
     # only 20% of days have an event
     if random.random() > 0.20:
         return
-
+    # Setup both text for output, boost of interest, and given targets
     text, boost, target = random.choice(events)
-
+    
+    # Targets 
+    # 0 for lover 1
+    # 1 for lover 2
+    # 3 for both
     if target in (0, 1):
         lover1.interest = clamp(lover1.interest + boost)
     if target in (0, 2):
         lover2.interest = clamp(lover2.interest + boost)
-    print
+    if target in (0,3):
+        lover1.interest = clamp(lover1.interest + boost)
+        lover2.interest = clamp(lover2.interest + boost)
     print(f"{lover1.name} and {lover2.name}: {text} ({boost:+})")
 
 class Lover():
+    # class for the lovers
+
+    # constructor for the given lover object 
+    # Meant to be filled with the createLover() function though values can be manually set
     def __init__(self, name, gender, interest):
         # name
         self.name = name
